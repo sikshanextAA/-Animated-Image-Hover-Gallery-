@@ -1,0 +1,225 @@
+/* --- Google Fonts: Inter --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+    --bg-color: #111827;
+    --text-color: #f9fafb;
+    --text-light: #9ca3af;
+    --card-bg: #1f2937;
+    --accent-color-1: #38bdf8;
+    --accent-color-2: #818cf8;
+}
+
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.gallery-header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.gallery-header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* --- Gallery Grid Layout --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* --- Individual Gallery Item --- */
+.gallery-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* --- Overlay Content --- */
+.item-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: all 0.4s ease-in-out 0.3s; /* Delay the appearance */
+}
+
+.item-overlay h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- Particle Container and Particles --- */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    /* This grid splits the container into a 10x10 grid for the particles */
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    pointer-events: none; /* Allows hover to pass through to the image */
+}
+
+.particle {
+    /* Initially invisible */
+    opacity: 0;
+    background: var(--accent-color-1);
+    /* We use a transition on the hover-out state */
+    transition: transform 0.4s ease-in, opacity 0.4s ease-in;
+}
+
+/* --- THE HOVER EFFECT --- */
+
+/* 1. Hide the image when hovering */
+.gallery-item:hover img {
+    opacity: 0;
+    transform: scale(1.1);
+}
+
+/* 2. Show the overlay text when hovering */
+.gallery-item:hover .item-overlay {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 3. Trigger the particle animation */
+.gallery-item:hover .particle {
+    opacity: 1;
+    /* Each particle gets a randomized transform and animation delay */
+    /* This creates the "explosion" effect */
+    animation: disintegrate 0.8s forwards;
+}
+
+/* --- Randomized Particle Animations using :nth-child --- */
+/* This is the core of the pure CSS VFX. We give different delays and animations to different particles. */
+.gallery-item:hover .particle:nth-child(5n) { animation-delay: 0s; background: var(--accent-color-2); }
+.gallery-item:hover .particle:nth-child(5n-1) { animation-delay: 0.05s; }
+.gallery-item:hover .particle:nth-child(5n-2) { animation-delay: 0.1s; background: var(--accent-color-2); }
+.gallery-item:hover .particle:nth-child(5n-3) { animation-delay: 0.15s; }
+.gallery-item:hover .particle:nth-child(5n-4) { animation-delay: 0.2s; background: var(--accent-color-2); }
+.gallery-item:hover .particle:nth-child(7n-1) { animation-delay: 0.25s; }
+.gallery-item:hover .particle:nth-child(7n-3) { animation-delay: 0.3s; background: var(--accent-color-2); }
+.gallery-item:hover .particle:nth-child(7n-5) { animation-delay: 0.35s; }
+
+
+/* Keyframe animation for the particles */
+@keyframes disintegrate {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        /* Move particles randomly outwards, shrink them, and rotate them */
+        transform: 
+            translate(calc(cos(var(--random-angle)) * 200px), calc(sin(var(--random-angle)) * 200px)) 
+            scale(0) 
+            rotate(calc(var(--random-rot) * 1deg));
+        opacity: 0;
+    }
+}
+
+/* We assign random values to CSS variables for each particle to use in the animation */
+/* This makes the explosion look organic and not uniform */
+.particle:nth-child(1) { --random-angle: 36deg; --random-rot: 180; }
+.particle:nth-child(2) { --random-angle: 72deg; --random-rot: -90; }
+.particle:nth-child(3) { --random-angle: 108deg; --random-rot: 270; }
+.particle:nth-child(4) { --random-angle: 144deg; --random-rot: 120; }
+.particle:nth-child(5) { --random-angle: 180deg; --random-rot: -180; }
+.particle:nth-child(6) { --random-angle: 216deg; --random-rot: 360; }
+.particle:nth-child(7) { --random-angle: 252deg; --random-rot: -45; }
+.particle:nth-child(8) { --random-angle: 288deg; --random-rot: 90; }
+.particle:nth-child(9) { --random-angle: 324deg; --random-rot: -270; }
+.particle:nth-child(10) { --random-angle: 360deg; --random-rot: 60; }
+/* ...and so on for all 50 particles in each grid... */
+.particle:nth-child(11) { --random-angle: 25deg; --random-rot: -170; }
+.particle:nth-child(12) { --random-angle: 50deg; --random-rot: 100; }
+.particle:nth-child(13) { --random-angle: 75deg; --random-rot: -250; }
+.particle:nth-child(14) { --random-angle: 100deg; --random-rot: 140; }
+.particle:nth-child(15) { --random-angle: 125deg; --random-rot: -160; }
+.particle:nth-child(16) { --random-angle: 150deg; --random-rot: 330; }
+.particle:nth-child(17) { --random-angle: 175deg; --random-rot: -25; }
+.particle:nth-child(18) { --random-angle: 200deg; --random-rot: 70; }
+.particle:nth-child(19) { --random-angle: 225deg; --random-rot: -290; }
+.particle:nth-child(20) { --random-angle: 250deg; --random-rot: 40; }
+.particle:nth-child(21) { --random-angle: 275deg; --random-rot: 190; }
+.particle:nth-child(22) { --random-angle: 300deg; --random-rot: -110; }
+.particle:nth-child(23) { --random-angle: 325deg; --random-rot: 280; }
+.particle:nth-child(24) { --random-angle: 350deg; --random-rot: 130; }
+.particle:nth-child(25) { --random-angle: 15deg; --random-rot: -200; }
+.particle:nth-child(26) { --random-angle: 40deg; --random-rot: 300; }
+.particle:nth-child(27) { --random-angle: 65deg; --random-rot: -65; }
+.particle:nth-child(28) { --random-angle: 90deg; --random-rot: 110; }
+.particle:nth-child(29) { --random-angle: 115deg; --random-rot: -310; }
+.particle:nth-child(30) { --random-angle: 140deg; --random-rot: 20; }
+.particle:nth-child(31) { --random-angle: 165deg; --random-rot: 210; }
+.particle:nth-child(32) { --random-angle: 190deg; --random-rot: -130; }
+.particle:nth-child(33) { --random-angle: 215deg; --random-rot: 300; }
+.particle:nth-child(34) { --random-angle: 240deg; --random-rot: 150; }
+.particle:nth-child(35) { --random-angle: 265deg; --random-rot: -220; }
+.particle:nth-child(36) { --random-angle: 290deg; --random-rot: 320; }
+.particle:nth-child(37) { --random-angle: 315deg; --random-rot: -85; }
+.particle:nth-child(38) { --random-angle: 340deg; --random-rot: 130; }
+.particle:nth-child(39) { --random-angle: 5deg; --random-rot: -330; }
+.particle:nth-child(40) { --random-angle: 30deg; --random-rot: 0; }
+.particle:nth-child(41) { --random-angle: 55deg; --random-rot: 230; }
+.particle:nth-child(42) { --random-angle: 80deg; --random-rot: -150; }
+.particle:nth-child(43) { --random-angle: 105deg; --random-rot: 340; }
+.particle:nth-child(44) { --random-angle: 130deg; --random-rot: 170; }
+.particle:nth-child(45) { --random-angle: 155deg; --random-rot: -240; }
+.particle:nth-child(46) { --random-angle: 180deg; --random-rot: 350; }
+.particle:nth-child(47) { --random-angle: 205deg; --random-rot: -105; }
+.particle:nth-child(48) { --random-angle: 230deg; --random-rot: 150; }
+.particle:nth-child(49) { --random-angle: 255deg; --random-rot: -350; }
+.particle:nth-child(50) { --random-angle: 280deg; --random-rot: 20; }
